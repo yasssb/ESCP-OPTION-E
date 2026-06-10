@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yasmine Bedrane — ESCP Option E</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --dark: #0e0d0d;
+  --dark2: #161414;
+  --white: #ffffff;
+  --muted: rgba(255,255,255,0.45);
+  --purple: #6b4fd8;
+  --purple-light: #8b72f0;
+  --line: rgba(255,255,255,0.08);
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--white); overflow-x: hidden; }
+
+.blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.35; pointer-events: none; }
+.blob-coral { background: #e87c6a; }
+.blob-pink  { background: #d96ba0; }
+.blob-blue  { background: #6a9fd8; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 48px;
+  background: rgba(14,13,13,0.85); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-logo { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--white); text-decoration: none; }
+.nav-logo em { font-style: italic; }
+.nav-tag { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* HERO */
+#hero {
+  min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+  padding: 140px 48px 80px; position: relative; overflow: hidden;
+}
+.hero-blob1 { width: 500px; height: 500px; top: -80px; right: -100px; }
+.hero-blob2 { width: 400px; height: 400px; bottom: 0; left: -80px; }
+.hero-kicker { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 28px; }
+.hero-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(52px, 9vw, 112px);
+  line-height: 0.95; letter-spacing: -0.02em; margin-bottom: 32px;
+}
+.hero-title em { font-style: italic; color: rgba(255,255,255,0.45); }
+.hero-sub { font-size: 16px; font-weight: 300; color: var(--muted); max-width: 480px; line-height: 1.75; margin-bottom: 48px; }
+
+/* TRAIT PILLS */
+.hero-traits { display: flex; gap: 10px; flex-wrap: wrap; }
+.trait {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; padding: 10px 18px;
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 100px;
+  color: var(--white); line-height: 1.3;
+  transition: border-color 0.2s;
+}
+.trait:hover { border-color: var(--purple-light); }
+.trait-icon { font-size: 16px; }
+.trait.purple { border-color: rgba(139,114,240,0.4); }
+
+/* SECTIONS */
+section { padding: 100px 48px; position: relative; overflow: hidden; }
+.section-label {
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 48px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+/* PILLARS */
+#pillars { background: var(--dark2); }
+.pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.pillar { background: var(--dark2); padding: 44px 36px; position: relative; overflow: hidden; }
+.pillar-num { font-family: 'DM Serif Display', serif; font-size: 64px; color: rgba(255,255,255,0.05); line-height: 1; margin-bottom: 20px; letter-spacing: -0.03em; }
+.pillar-title { font-family: 'DM Serif Display', serif; font-size: 24px; margin-bottom: 14px; line-height: 1.2; }
+.pillar-body { font-size: 13px; color: var(--muted); line-height: 1.8; }
+.pillar-body strong { color: rgba(255,255,255,0.75); font-weight: 500; }
+.pillar:nth-child(1)::after { content:''; position:absolute; top:-60px; right:-60px; width:160px; height:160px; border-radius:50%; background:#e87c6a; filter:blur(60px); opacity:0.15; }
+.pillar:nth-child(2)::after { content:''; position:absolute; top:-60px; right:-60px; width:160px; height:160px; border-radius:50%; background:#6b4fd8; filter:blur(60px); opacity:0.15; }
+.pillar:nth-child(3)::after { content:''; position:absolute; top:-60px; right:-60px; width:160px; height:160px; border-radius:50%; background:#6a9fd8; filter:blur(60px); opacity:0.15; }
+
+/* VIDEOS */
+#videos { background: var(--dark); }
+.videos-intro-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap; margin-bottom: 56px; }
+.videos-title { font-family: 'DM Serif Display', serif; font-size: clamp(32px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.02em; }
+.videos-sub { font-size: 14px; color: var(--muted); max-width: 420px; line-height: 1.7; }
+.videos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.video-card { background: var(--dark2); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.video-wrap { position: relative; width: 100%; aspect-ratio: 16/9; background: #111; overflow: hidden; }
+.video-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video-fallback {
+  display: none; position: absolute; inset: 0;
+  align-items: center; justify-content: center; flex-direction: column; gap: 8px;
+  background: #1a1818; color: var(--muted); font-size: 13px; text-align: center; padding: 20px;
+}
+.video-fallback-icon { font-size: 32px; opacity: 0.4; }
+.video-card-info { padding: 20px 24px 24px; }
+.video-tag { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--purple-light); margin-bottom: 6px; }
+.video-title { font-family: 'DM Serif Display', serif; font-size: 18px; margin-bottom: 6px; }
+.video-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* WHY OPTION E */
+#modules { background: var(--dark2); }
+.modules-intro {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(28px, 4vw, 48px); line-height: 1.1;
+  letter-spacing: -0.02em; max-width: 680px; margin-bottom: 64px;
+}
+.modules-intro em { font-style: italic; color: var(--muted); }
+.module-row {
+  display: grid; grid-template-columns: 220px 1fr; gap: 40px;
+  align-items: start; padding: 32px 0; border-bottom: 1px solid var(--line);
+}
+.module-row:first-of-type { border-top: 1px solid var(--line); }
+.module-name { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--white); line-height: 1.3; padding-top: 3px; }
+.module-why { font-size: 14px; color: var(--muted); line-height: 1.8; }
+.module-why strong { color: rgba(255,255,255,0.65); font-weight: 500; }
+.mcgill-tag {
+  display: inline-block; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--purple-light); border: 1px solid rgba(139,114,240,0.3);
+  border-radius: 100px; padding: 2px 10px; margin-bottom: 8px;
+}
+
+/* WHAT I BRING */
+#bring { background: var(--dark); }
+.bring-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 0; }
+.bring-card { background: var(--dark); padding: 40px 32px; position: relative; overflow: hidden; transition: background 0.3s; }
+.bring-card:hover { background: var(--dark2); }
+.bring-num { font-family: 'DM Serif Display', serif; font-size: 48px; color: rgba(255,255,255,0.05); line-height: 1; margin-bottom: 16px; letter-spacing: -0.03em; }
+.bring-title { font-family: 'DM Serif Display', serif; font-size: 20px; line-height: 1.2; margin-bottom: 14px; color: var(--white); }
+.bring-body { font-size: 13px; color: var(--muted); line-height: 1.85; }
+.bring-card:nth-child(1)::after { content:''; position:absolute; bottom:-40px; right:-40px; width:140px; height:140px; border-radius:50%; background:#e87c6a; filter:blur(55px); opacity:0.12; }
+.bring-card:nth-child(2)::after { content:''; position:absolute; bottom:-40px; right:-40px; width:140px; height:140px; border-radius:50%; background:#6b4fd8; filter:blur(55px); opacity:0.12; }
+.bring-card:nth-child(3)::after { content:''; position:absolute; bottom:-40px; right:-40px; width:140px; height:140px; border-radius:50%; background:#6a9fd8; filter:blur(55px); opacity:0.12; }
+
+/* CLOSING */
+#closing { position: relative; overflow: hidden; padding: 120px 48px; text-align: center; background: var(--dark); }
+.closing-title { font-family: 'DM Serif Display', serif; font-size: clamp(40px, 7vw, 88px); line-height: 1; letter-spacing: -0.03em; margin-bottom: 24px; position: relative; }
+.closing-title em { font-style: italic; color: var(--muted); }
+.closing-sub { font-size: 15px; color: var(--muted); max-width: 440px; margin: 0 auto 48px; line-height: 1.75; position: relative; }
+.closing-contacts { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; position: relative; }
+.closing-link { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 3px; transition: color 0.2s, border-color 0.2s; }
+.closing-link:hover { color: var(--white); border-color: var(--purple-light); }
+
+/* ANIMATIONS */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+.reveal.d1 { transition-delay: 0.1s; } .reveal.d2 { transition-delay: 0.2s; } .reveal.d3 { transition-delay: 0.3s; }
+
+@media (max-width: 768px) {
+  nav { padding: 16px 20px; }
+  section, #hero { padding: 90px 20px 60px; }
+  .pillars-grid { grid-template-columns: 1fr; }
+  .bring-grid { grid-template-columns: 1fr; }
+  .videos-grid { grid-template-columns: 1fr; }
+  .module-row { grid-template-columns: 1fr; gap: 10px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#"><em>Vigil</em>Art × Yasmine Bedrane</a>
+  <span class="nav-tag">ESCP Option E · Paris 2026</span>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="blob blob-coral hero-blob1"></div>
+  <div class="blob blob-blue hero-blob2"></div>
+  <div class="hero-kicker">Application — Option E · Paris Campus · ESCP Business School</div>
+  <h1 class="hero-title">
+    I build.<br>
+    I design.<br>
+    <em>I launch.</em>
+  </h1>
+  <p class="hero-sub">
+    Epitech engineer. McGill strategist. Co-founder of VigilArt — a live product protecting digital artists worldwide. I'm not applying to discover entrepreneurship. I'm applying to accelerate it.
+  </p>
+  <div class="hero-traits">
+    <span class="trait"><span class="trait-icon">🔥</span> Finishes what she starts</span>
+    <span class="trait"><span class="trait-icon">🎨</span> Designs every screen I build</span>
+    <span class="trait"><span class="trait-icon">🧠</span> Engineer who thinks like a founder</span>
+    <span class="trait"><span class="trait-icon">🌍</span> French · English · Spanish</span>
+    <span class="trait purple"><span class="trait-icon">🛡</span> Co-founded a live startup, still running</span>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section id="pillars">
+  <div class="section-label">Who I am</div>
+  <div class="pillars-grid">
+    <div class="pillar reveal">
+      <div class="pillar-num">01</div>
+      <div class="pillar-title">The Engineer</div>
+      <div class="pillar-body">
+        <strong>Epitech Paris</strong> — Master's in CS & Software Engineering. I built VigilArt's mobile app, its CI/CD pipeline, and integrated Google Cloud Vision AI for artwork detection. I don't hand off specs. I write the code, deploy it, and fix it at midnight when it breaks.
+      </div>
+    </div>
+    <div class="pillar reveal d1">
+      <div class="pillar-num">02</div>
+      <div class="pillar-title">The Strategist</div>
+      <div class="pillar-body">
+        <strong>McGill University</strong> — Certificate in Management. Corporate Finance, Business Law, Marketing, Organizational Behaviour. Enough to understand that having a great product is not enough — and to know what questions I still need answered before I can scale.
+      </div>
+    </div>
+    <div class="pillar reveal d2">
+      <div class="pillar-num">03</div>
+      <div class="pillar-title">The Creator</div>
+      <div class="pillar-body">
+        Self-taught in Figma, motion design, and brand identity. Every UI screen, every animation, every marketing asset in VigilArt was <strong>designed by me</strong>. I control the full creative loop — from blank canvas to launched product — without outsourcing a single pixel.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="section-label">VigilArt — in motion</div>
+  <div class="videos-intro-row">
+    <h2 class="videos-title reveal">Every pixel.<br>Every frame.<br>All mine.</h2>
+    <p class="videos-sub reveal d1">Four motion pieces I created entirely for VigilArt — brand identity, product demos, mobile and web UI. This is what it looks like when one person owns the full creative and technical stack.</p>
+  </div>
+  <div class="videos-grid">
+
+    <div class="video-card reveal">
+      <div class="video-wrap">
+        <video autoplay muted loop playsinline preload="auto">
+          <source src="Animation-brand.mp4" type="video/mp4">
+        </video>
+        <div class="video-fallback">
+          <div class="video-fallback-icon">▶</div>
+          <div>Brand Animation<br><span style="font-size:11px;opacity:0.6">Open the file in a browser to play</span></div>
+        </div>
+      </div>
+      <div class="video-card-info">
+        <div class="video-tag">Brand Identity</div>
+        <div class="video-title">A brand built from nothing</div>
+        <div class="video-desc">VigilArt's visual identity — logo motion, typography, and brand language I designed from a blank page.</div>
+      </div>
+    </div>
+
+    <div class="video-card reveal d1">
+      <div class="video-wrap">
+        <video autoplay muted loop playsinline preload="auto">
+          <source src="Animation-features.mp4" type="video/mp4">
+        </video>
+        <div class="video-fallback">
+          <div class="video-fallback-icon">▶</div>
+          <div>Feature Showcase<br><span style="font-size:11px;opacity:0.6">Open the file in a browser to play</span></div>
+        </div>
+      </div>
+      <div class="video-card-info">
+        <div class="video-tag">Product Demo</div>
+        <div class="video-title">Turning a complex idea into one clear story</div>
+        <div class="video-desc">Artwork scanning, DMCA automation, real-time detection — explained in motion, without a single line of jargon.</div>
+      </div>
+    </div>
+
+    <div class="video-card reveal d2">
+      <div class="video-wrap">
+        <video autoplay muted loop playsinline preload="auto">
+          <source src="Motion-design-mobile.mp4" type="video/mp4">
+        </video>
+        <div class="video-fallback">
+          <div class="video-fallback-icon">▶</div>
+          <div>Mobile App<br><span style="font-size:11px;opacity:0.6">Open the file in a browser to play</span></div>
+        </div>
+      </div>
+      <div class="video-card-info">
+        <div class="video-tag">Mobile App · iOS & Android</div>
+        <div class="video-title">Protecting artists, in their pocket</div>
+        <div class="video-desc">The mobile experience I designed and coded — scan reports, artwork gallery, upload flow, smart notifications.</div>
+      </div>
+    </div>
+
+    <div class="video-card reveal d3">
+      <div class="video-wrap">
+        <video autoplay muted loop playsinline preload="auto">
+          <source src="Motion-design-web.mp4" type="video/mp4">
+        </video>
+        <div class="video-fallback">
+          <div class="video-fallback-icon">▶</div>
+          <div>Web Platform<br><span style="font-size:11px;opacity:0.6">Open the file in a browser to play</span></div>
+        </div>
+      </div>
+      <div class="video-card-info">
+        <div class="video-tag">Web Platform</div>
+        <div class="video-title">A dashboard artists actually want to open</div>
+        <div class="video-desc">Analytics, match history, DMCA tools, subscription management — designed for artists, not developers.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHAT I BRING -->
+<section id="bring">
+  <div class="section-label">What I bring to the room</div>
+  <p class="modules-intro reveal">
+    Option E isn't just a program I need.<br>
+    <em>It's a room I'll make more interesting.</em>
+  </p>
+
+  <div class="bring-grid">
+    <div class="bring-card reveal">
+      <div class="bring-num">01</div>
+      <div class="bring-title">A live case study, not a hypothetical</div>
+      <div class="bring-body">When the cohort debates go-to-market strategy, pricing models, or user retention — I'll be the one who already tried three versions on real users and has the data to show what didn't work. VigilArt is in beta. Every cohort discussion becomes a live experiment we can run on a real product.</div>
+    </div>
+    <div class="bring-card reveal d1">
+      <div class="bring-num">02</div>
+      <div class="bring-title">The technical co-founder in the room</div>
+      <div class="bring-body">Most entrepreneurship cohorts have great strategists and communicators. Few have someone who can also open a code editor and ship a feature the same afternoon. When a teammate's venture hits a technical wall — feasibility, build cost, product architecture — I'm the person who can give an honest answer, not a guess.</div>
+    </div>
+    <div class="bring-card reveal d2">
+      <div class="bring-num">03</div>
+      <div class="bring-title">A perspective the creator economy needs</div>
+      <div class="bring-body">I've spent 16 months building for digital artists — understanding their fears, their workflows, their relationship with IP and money. That's a $250B market most business schools don't yet know how to talk about. I'll bring that lens into every discussion on emerging business models, platform economics, and the future of creative work.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY OPTION E -->
+<section id="modules">
+  <div class="section-label">Why Option E specifically</div>
+  <p class="modules-intro reveal">
+    McGill gave me foundations.<br>
+    <em>Option E is where I build with them.</em>
+  </p>
+
+  <div class="module-row reveal">
+    <div class="module-name">Art & Design Thinking</div>
+    <div class="module-why">
+      I designed every screen of VigilArt myself — from the onboarding flow to the scan dashboard. I know what good design feels like. What I don't yet have is the framework to scale it or teach it to a team. McGill's Communication in Management taught me to structure ideas for non-technical audiences. This module teaches me to turn that instinct into a method someone else can follow.
+    </div>
+  </div>
+
+  <div class="module-row reveal d1">
+    <div class="module-name">Entrepreneurial Finance</div>
+    <div class="module-why">
+      McGill's Corporate Finance and Financial Accounting gave me the vocabulary — valuation, cash flow, decision-making frameworks. What they didn't give me is the judgment to price a startup subscription plan, decide when to raise, or read a cap table under pressure. VigilArt has a commercial model I intend to launch. I need to make those decisions with conviction, not instinct.
+    </div>
+  </div>
+
+  <div class="module-row reveal d2">
+    <div class="module-name">Entrepreneurial Methods & Ecosystems</div>
+    <div class="module-why">
+      The technology behind VigilArt works. What I haven't solved is the go-to-market: which artist segment to prioritise first, how to convert beta users into paying subscribers, how to grow without burning the community we built. McGill's Project Management gave me the discipline to deliver. This module gives me the framework to scale.
+    </div>
+  </div>
+
+  <div class="module-row reveal d3">
+    <div class="module-name">The Art of Pitching</div>
+    <div class="module-why">
+      McGill's Marketing Fundamentals taught me that value is perception, not specification. I have a real product, a real problem, and a real market. What I need now is to make an investor feel all three in under five minutes — without hiding behind the technical detail I'm most comfortable with.
+    </div>
+  </div>
+
+  <div class="module-row reveal">
+    <div class="module-name">Entrepreneurial HR & Org. Behaviour</div>
+    <div class="module-why">
+      I led four developers across 16 months and three sprints — standups, sprint reviews, the hard conversations. I kept them aligned. What I couldn't always do was keep them motivated when the product felt far from done. McGill's Organisational Behaviour and Business Law gave me the theory. This module gives me what that couldn't: how to build a team culture that makes people want to stay before it's comfortable.
+    </div>
+  </div>
+
+</section>
+
+<!-- CLOSING -->
+<section id="closing">
+  <div class="blob blob-coral" style="width:700px;height:700px;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.18;"></div>
+  <h2 class="closing-title">Let's build<br><em>something great.</em></h2>
+  <p class="closing-sub">I'm ready to bring engineering depth, design sensibility, and genuine entrepreneurial urgency to the ESCP Option E cohort.</p>
+  <div class="closing-contacts">
+    <a class="closing-link" href="mailto:yasmine.bedrane@epitech.eu">yasmine.bedrane@epitech.eu</a>
+    <a class="closing-link" href="https://www.linkedin.com/in/yasminebedrane/" target="_blank">LinkedIn</a>
+    <a class="closing-link" href="tel:+33771656927">07 71 65 69 27</a>
+  </div>
+</section>
+
+<script>
+// Reveal on scroll
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Video fallback: show placeholder if video can't load
+document.querySelectorAll('.video-wrap').forEach(wrap => {
+  const video = wrap.querySelector('video');
+  const fallback = wrap.querySelector('.video-fallback');
+  if (!video || !fallback) return;
+  const showFallback = () => { video.style.display = 'none'; fallback.style.display = 'flex'; };
+  video.addEventListener('error', showFallback);
+  // If video stalls after 3s with no data, show fallback
+  setTimeout(() => {
+    if (video.readyState === 0) showFallback();
+  }, 3000);
+});
+</script>
+</body>
+</html>
